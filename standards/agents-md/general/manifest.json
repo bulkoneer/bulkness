@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1",
+  "id": "agents-md/general",
+  "name": "Agent Instruction File Standard",
+  "version": "0.1.0",
+  "maturity": "preview",
+  "level": "general",
+  "family": "agents-md",
+  "extends": null,
+  "summary": "Requirements for AGENTS.md as a durable instruction surface for coding agents: purpose, applicability, actionability, currency, absence of internal contradiction, and control of the context it consumes.",
+  "language": "en",
+  "license": "MIT",
+  "applicability": {
+    "description": "Applies to a project's AGENTS.md file, and to a project root when the audit is about its agent instructions.",
+    "match": { "kind": "file-name", "names": ["AGENTS.md"] }
+  },
+  "parameters": {
+    "agentsMdFileName": "AGENTS.md",
+    "maxAgentsMdLines": 400,
+    "maxAgentsMdBytes": 40000,
+    "duplicateBlockLines": 3,
+    "scopeStatementTerms": "scope, applies to, applies only, this directory, this module"
+  },
+  "artifacts": {
+    "standard": "standard.md",
+    "audit": "audit.md",
+    "remediation": "remediation.md",
+    "reference": "reference/",
+    "examples": "examples/"
+  },
+  "requirements": [
+    {
+      "id": "agents-md-file-present",
+      "title": "The project exposes its agent instructions at the conventional name",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "conditional",
+      "appliesWhen": "The target is a project root rather than a single instruction file.",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Add the instruction file at the project root under the conventional name.",
+      "section": "Identity and scope"
+    },
+    {
+      "id": "agents-md-purpose-stated",
+      "title": "The file states what it governs and for whom",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Open the file with a short statement of what the instructions govern and which agent or area they apply to.",
+      "section": "Identity and scope"
+    },
+    {
+      "id": "agents-md-nested-scope-declared",
+      "title": "A nested instruction file states the area it narrows",
+      "level": "MUST",
+      "class": "hybrid",
+      "applicability": "conditional",
+      "appliesWhen": "The project contains nested instruction files below the root.",
+      "verifyBy": ["code", "agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "State the directory or module the nested file governs and what it inherits from the root file.",
+      "section": "Identity and scope"
+    },
+    {
+      "id": "agents-md-heading-structure",
+      "title": "The document has one title and does not skip heading levels",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Use a single top-level heading and keep heading levels consecutive.",
+      "section": "Structure"
+    },
+    {
+      "id": "agents-md-context-budget",
+      "title": "The file stays within the declared context limits",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Move detail into linked documents and keep in this file only what changes an agent's decisions.",
+      "section": "Context load"
+    },
+    {
+      "id": "agents-md-relative-links-resolve",
+      "title": "Relative links point at files that exist",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "conditional",
+      "appliesWhen": "The file contains relative links to project files.",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Fix the path, add the missing document, or remove the link.",
+      "section": "Structure"
+    },
+    {
+      "id": "agents-md-no-secrets",
+      "title": "The file contains no credentials",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Remove the credential and refer to the mechanism that supplies it.",
+      "section": "Hygiene"
+    },
+    {
+      "id": "agents-md-no-host-paths",
+      "title": "The file contains no machine-specific absolute paths",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Use project-relative paths.",
+      "section": "Hygiene"
+    },
+    {
+      "id": "agents-md-no-duplicated-blocks",
+      "title": "The same instruction block is not repeated verbatim",
+      "level": "SHOULD",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Keep one copy of the instruction and point at it from the other place.",
+      "section": "Context load"
+    },
+    {
+      "id": "agents-md-instructions-actionable",
+      "title": "Each instruction states an action the agent can perform",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Rewrite the passage as an action with its condition, or move it to a document the agent reads on demand.",
+      "section": "Content"
+    },
+    {
+      "id": "agents-md-no-conflicting-rules",
+      "title": "The file does not instruct the agent to do and not to do the same thing",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Resolve the conflict explicitly: keep one rule, or state the condition that selects between them.",
+      "section": "Content"
+    },
+    {
+      "id": "agents-md-currentness",
+      "title": "Instructions match the mechanisms that exist today",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Update the instruction to the current mechanism, or remove it; record the removed mechanism elsewhere if history matters.",
+      "section": "Content"
+    },
+    {
+      "id": "agents-md-project-specificity-preserved",
+      "title": "Project conventions are kept, not flattened to generic advice",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Restore the project-specific rule and state why it differs from the common default.",
+      "section": "Content"
+    },
+    {
+      "id": "agents-md-no-live-task-state",
+      "title": "The file is instructions, not the project's task state",
+      "level": "SHOULD",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Move current tasks, statuses, and plans to the tracker the project already uses and leave a pointer.",
+      "section": "Content"
+    },
+    {
+      "id": "agents-md-context-cost-justified",
+      "title": "Every section earns the context it consumes",
+      "level": "SHOULD",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Delete material no decision depends on and move reference detail to a linked document.",
+      "section": "Context load"
+    },
+    {
+      "id": "agents-md-progressive-disclosure",
+      "title": "Detail is reached on demand rather than always loaded",
+      "level": "SHOULD",
+      "class": "hybrid",
+      "applicability": "conditional",
+      "appliesWhen": "The file contains long reference detail that only some tasks need.",
+      "verifyBy": ["code", "agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Move the detail into a linked document and keep a one-line pointer with when to read it.",
+      "section": "Context load"
+    }
+  ]
+}

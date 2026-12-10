@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bulkness.dev/schemas/standard-manifest.schema.json",
+  "title": "Bulkness Standard Manifest",
+  "description": "Machine-readable description of one Bulkness standard: identity, maturity, applicability, and the requirement records that audits and checks are built on.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "version",
+    "maturity",
+    "level",
+    "family",
+    "extends",
+    "summary",
+    "language",
+    "license",
+    "applicability",
+    "artifacts",
+    "requirements"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(/[a-z0-9]+(?:-[a-z0-9]+)*)?$",
+      "maxLength": 64,
+      "description": "Stable standard identifier, for example skills/general or skills/session-retro. Never reused after retirement."
+    },
+    "name": { "type": "string", "minLength": 3 },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$",
+      "description": "Version of this standard. It may differ from the product version."
+    },
+    "maturity": {
+      "enum": ["internal", "experimental", "preview", "stable", "deprecated"],
+      "description": "Declarative publication maturity of this standard, independent of the ecosystem version."
+    },
+    "level": { "enum": ["general", "profile"] },
+    "family": { "enum": ["skills", "agents-md"] },
+    "extends": {
+      "description": "For a profile standard: the general standard it adds to. A profile never replaces the general standard it extends.",
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(/[a-z0-9]+(?:-[a-z0-9]+)*)?$" }
+      ]
+    },
+    "summary": { "type": "string", "minLength": 10 },
+    "language": { "const": "en" },
+    "license": { "const": "MIT" },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "match"],
+      "properties": {
+        "description": { "type": "string", "minLength": 10 },
+        "match": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": {
+              "enum": [
+                "skill-directory",
+                "file-name",
+                "skill-name-or-purpose-contains"
+              ]
+            },
+            "names": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "patterns": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "match": { "properties": { "kind": { "const": "file-name" } } } },
+            "required": ["match"]
+          },
+          "then": { "properties": { "match": { "required": ["names"] } } }
+        },
+        {
+          "if": {
+            "properties": {
+              "match": { "properties": { "kind": { "const": "skill-name-or-purpose-contains" } } }
+            },
+            "required": ["match"]
+          },
+          "then": { "properties": { "match": { "required": ["patterns"] } } }
+        }
+      ]
+    },
+    "parameters": {
+      "type": "object",
+      "description": "Declared limits a check depends on. A check must not use a limit that is not declared here.",
+      "additionalProperties": { "type": ["string", "number", "boolean"] }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["standard", "audit"],
+      "properties": {
+        "standard": { "type": "string", "minLength": 1 },
+        "audit": { "type": "string", "minLength": 1 },
+        "remediation": { "type": "string", "minLength": 1 },
+        "reference": { "type": "string", "minLength": 1 },
+        "examples": { "type": "string", "minLength": 1 }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "level",
+          "class",
+          "applicability",
+          "verifyBy",
+          "evidence",
+          "remediation",
+          "section"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 64
+          },
+          "title": { "type": "string", "minLength": 3 },
+          "level": { "enum": ["MUST", "SHOULD", "MAY"] },
+          "class": { "enum": ["deterministic", "semantic", "hybrid"] },
+          "applicability": { "enum": ["always", "conditional"] },
+          "appliesWhen": { "type": "string", "minLength": 3 },
+          "verifyBy": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["code", "agent"] }
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["file", "command-output", "hash", "review-note", "other"] }
+          },
+          "remediation": { "type": "string", "minLength": 3 },
+          "section": { "type": "string", "minLength": 1 }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "applicability": { "const": "conditional" } } },
+            "then": { "required": ["appliesWhen"] }
+          },
+          {
+            "if": { "properties": { "class": { "const": "deterministic" } } },
+            "then": { "properties": { "verifyBy": { "const": ["code"] } } }
+          },
+          {
+            "if": { "properties": { "class": { "const": "semantic" } } },
+            "then": { "properties": { "verifyBy": { "const": ["agent"] } } }
+          },
+          {
+            "if": { "properties": { "class": { "const": "hybrid" } } },
+            "then": { "properties": { "verifyBy": { "const": ["code", "agent"] } } }
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "level": { "const": "profile" } } },
+      "then": { "properties": { "extends": { "type": "string" } } }
+    },
+    {
+      "if": { "properties": { "level": { "const": "general" } } },
+      "then": { "properties": { "extends": { "type": "null" } } }
+    }
+  ]
+}

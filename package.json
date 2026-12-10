@@ -1,0 +1,32 @@
+{
+  "name": "bulkness",
+  "version": "0.1.0",
+  "description": "Bulkness — Modular Agent Development Toolkit: versioned standards for agent skills and AGENTS.md, with discovery, formal checks, and audit and remediation guides",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "bin": {
+    "bulkness": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "standards",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "dependencies": {
+    "ajv": "8.20.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bulkoneer/bulkness.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bulkoneer/bulkness/issues"
+  },
+  "homepage": "https://github.com/bulkoneer/bulkness#readme"
+}

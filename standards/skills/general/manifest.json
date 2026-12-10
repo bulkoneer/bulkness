@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "1",
+  "id": "skills/general",
+  "name": "Agent Skill Standard",
+  "version": "0.1.0",
+  "maturity": "preview",
+  "level": "general",
+  "family": "skills",
+  "extends": null,
+  "summary": "Requirements an agent skill must satisfy so that another agent, in another project and without knowledge of the skill's origin, can find it, understand when it applies, and carry out its procedure.",
+  "language": "en",
+  "license": "MIT",
+  "applicability": {
+    "description": "Applies to a directory that holds a skill definition file. A skill with no matching profile standard is audited against this standard alone.",
+    "match": { "kind": "skill-directory" }
+  },
+  "parameters": {
+    "minDescriptionChars": 20,
+    "maxDescriptionChars": 1024,
+    "minProcedureBodyLines": 5,
+    "maxSkillFileBytes": 32768,
+    "skillFileName": "SKILL.md",
+    "resultHeadingTerms": "result, output, outcome, deliverable, report, what you produce"
+  },
+  "artifacts": {
+    "standard": "standard.md",
+    "audit": "audit.md",
+    "remediation": "remediation.md",
+    "reference": "reference/",
+    "examples": "examples/"
+  },
+  "requirements": [
+    {
+      "id": "skill-directory-name",
+      "title": "Skill directory name is a stable kebab-case identifier",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Rename the directory to the skill identifier in kebab-case, then update every reference to the old path.",
+      "section": "Identity and location"
+    },
+    {
+      "id": "skill-file-present",
+      "title": "The skill directory contains the declared skill definition file",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Add the skill definition file declared by this standard at the top level of the skill directory.",
+      "section": "Identity and location"
+    },
+    {
+      "id": "skill-identity-fields",
+      "title": "The skill declares its name and its description",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Add a metadata block at the start of the skill file with non-empty name and description fields.",
+      "section": "Identity and location"
+    },
+    {
+      "id": "skill-name-matches-directory",
+      "title": "The declared name matches the directory that holds the skill",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Make the declared name and the directory name identical; prefer changing the declared name over renaming a referenced directory.",
+      "section": "Identity and location"
+    },
+    {
+      "id": "skill-description-bounds",
+      "title": "The description states when to use the skill and stays within declared limits",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Rewrite the description so it names the task and the trigger for using the skill, within the declared length limits.",
+      "section": "Identity and location"
+    },
+    {
+      "id": "skill-procedure-structure",
+      "title": "The skill body is an ordered procedure, not a block of prose",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Restructure the body into headed sections with the steps in the order an agent must perform them.",
+      "section": "Procedure"
+    },
+    {
+      "id": "skill-result-declared",
+      "title": "The skill declares the result it produces",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Add a result section naming the artefact or answer the skill produces and where it is delivered.",
+      "section": "Procedure"
+    },
+    {
+      "id": "skill-references-resolve",
+      "title": "Every local resource the procedure points at exists",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "conditional",
+      "appliesWhen": "The skill body references local files or directories by relative path.",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Add the missing resource, correct the path, or remove the reference to a file the skill does not need.",
+      "section": "Resources"
+    },
+    {
+      "id": "skill-no-host-paths",
+      "title": "The skill does not hard-code a machine-specific location",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Replace absolute host paths with paths relative to the project root or with a documented placeholder the caller supplies.",
+      "section": "Resources"
+    },
+    {
+      "id": "skill-context-budget",
+      "title": "The skill file stays within the declared size limit",
+      "level": "MUST",
+      "class": "deterministic",
+      "applicability": "always",
+      "verifyBy": ["code"],
+      "evidence": ["file"],
+      "remediation": "Move reference material into a separate resource file and point at it from the procedure.",
+      "section": "Context load"
+    },
+    {
+      "id": "skill-purpose-unambiguous",
+      "title": "The purpose distinguishes this skill from a neighbouring one",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "State the problem the skill solves and the situation that makes it the right skill to run.",
+      "section": "Purpose and boundaries"
+    },
+    {
+      "id": "skill-instructions-sufficient",
+      "title": "An agent with no other context can carry out the procedure",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Add the missing input, decision rule, or verification step; state what to do when a step cannot be performed.",
+      "section": "Procedure"
+    },
+    {
+      "id": "skill-boundaries-stated",
+      "title": "The skill states what it does not do",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Name the neighbouring responsibility the skill deliberately leaves alone and where that responsibility lives.",
+      "section": "Purpose and boundaries"
+    },
+    {
+      "id": "skill-description-matches-body",
+      "title": "The description promises exactly what the procedure delivers",
+      "level": "MUST",
+      "class": "hybrid",
+      "applicability": "always",
+      "verifyBy": ["code", "agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Align the description with the procedure: drop promises the procedure does not keep and add the trigger the procedure actually serves.",
+      "section": "Purpose and boundaries"
+    },
+    {
+      "id": "skill-pitfalls-recorded",
+      "title": "Known failure modes of the skill are recorded",
+      "level": "SHOULD",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Record the observed failure mode, its symptom, and the preventive step at the point in the procedure where the decision is made.",
+      "section": "Quality"
+    },
+    {
+      "id": "skill-context-cost-justified",
+      "title": "Every section earns the context it consumes",
+      "level": "SHOULD",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Delete duplicated explanation, move background into a resource file, and keep in the procedure only what changes the agent's decisions.",
+      "section": "Context load"
+    },
+    {
+      "id": "skill-sibling-duplication-checked",
+      "title": "Overlapping responsibility with a sibling skill is resolved, not duplicated",
+      "level": "SHOULD",
+      "class": "hybrid",
+      "applicability": "conditional",
+      "appliesWhen": "The project contains other skills whose stated purpose overlaps this skill.",
+      "verifyBy": ["code", "agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Choose one owner for the overlapping responsibility and make the other skill point at it instead of restating it.",
+      "section": "Purpose and boundaries"
+    }
+  ]
+}

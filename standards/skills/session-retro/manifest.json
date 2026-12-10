@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "1",
+  "id": "skills/session-retro",
+  "name": "Session Retrospective Standard",
+  "version": "0.1.0",
+  "maturity": "preview",
+  "level": "profile",
+  "family": "skills",
+  "extends": "skills/general",
+  "summary": "Profile requirements for a skill that closes a working session: reconstruct the outcome from artefacts, review what was actually applied, keep claims tied to evidence, and report what changed and what remains open.",
+  "language": "en",
+  "license": "MIT",
+  "applicability": {
+    "description": "Applies to a skill whose name or stated purpose indicates closing a working session or reviewing it. The skill is still audited against skills/general; this profile adds requirements and does not replace the general standard.",
+    "match": {
+      "kind": "skill-name-or-purpose-contains",
+      "patterns": ["retro", "retrospective", "session-closeout", "closeout", "wrap-up", "wrap up", "post-mortem", "session review"]
+    }
+  },
+  "parameters": {
+    "outcomeStepTerms": "reconstruct, outcome, restore, what happened",
+    "appliedSkillsTerms": "applied, skill feedback, helpers, friction",
+    "closeoutReportTerms": "report, closeout, finish, final answer",
+    "structureCheckFileSubstrings": "lint.config,structure.baseline,lint.json",
+    "structureCheckScriptSubstrings": "lint,structure"
+  },
+  "artifacts": {
+    "standard": "standard.md",
+    "audit": "audit.md",
+    "remediation": "remediation.md",
+    "reference": "reference/",
+    "examples": "examples/"
+  },
+  "requirements": [
+    {
+      "id": "retro-outcome-reconstruction",
+      "title": "The procedure reconstructs the outcome from artefacts before drawing conclusions",
+      "level": "MUST",
+      "class": "hybrid",
+      "applicability": "always",
+      "verifyBy": ["code", "agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Add an opening step that reads the artefacts of the session — the requested work, the current files, the version-control state — and separates them from recollection.",
+      "section": "Reconstruct the outcome"
+    },
+    {
+      "id": "retro-distinguish-outcome-classes",
+      "title": "Done, explicitly accepted, and unfinished are kept apart",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Require the procedure to name each of the three classes and to leave unfinished work unfinished rather than folding it into the summary.",
+      "section": "Reconstruct the outcome"
+    },
+    {
+      "id": "retro-no-invented-context",
+      "title": "Missing context is reported, not reconstructed by invention",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "State in the procedure that an absent decision stays absent and is reported as an open question instead of being restated as an assumption.",
+      "section": "Reconstruct the outcome"
+    },
+    {
+      "id": "retro-applied-skills-inventory",
+      "title": "The skills and helpers actually applied are reviewed",
+      "level": "SHOULD",
+      "class": "hybrid",
+      "applicability": "always",
+      "verifyBy": ["code", "agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Add a step that lists the procedures genuinely run in the session, with the friction observed for each, and that treats a merely mentioned procedure as not applied.",
+      "section": "Review what was applied"
+    },
+    {
+      "id": "retro-causal-attribution",
+      "title": "A procedure is edited only for a cause established from artefacts",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Require the procedure to establish the causal link before proposing an edit, and to distinguish a wrong or missing instruction from an instruction that was simply not followed.",
+      "section": "Review what was applied"
+    },
+    {
+      "id": "retro-fix-at-decision-point",
+      "title": "A correction is placed where the decision is made",
+      "level": "SHOULD",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Replace an appended warning paragraph with a change to the earlier check, order, route, or fallback that would have prevented the failure.",
+      "section": "Review what was applied"
+    },
+    {
+      "id": "retro-claims-tied-to-evidence",
+      "title": "Every conclusion names the artefact and conditions behind it",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note", "hash"],
+      "remediation": "Require each conclusion to name its source, version or conditions, and to label an unverified inference as an inference.",
+      "section": "Evidence discipline"
+    },
+    {
+      "id": "retro-no-session-log",
+      "title": "The retrospective does not create a transcript or a growing session journal",
+      "level": "SHOULD",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Direct the output to the existing carriers of the project and forbid a new log file, transcript copy, or terminal dump.",
+      "section": "Evidence discipline"
+    },
+    {
+      "id": "retro-closeout-report",
+      "title": "The closeout report states what changed, what was verified, and what remains",
+      "level": "MUST",
+      "class": "hybrid",
+      "applicability": "always",
+      "verifyBy": ["code", "agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Add a closing section that lists changes with their locations, checks performed, open items with reasons, and unavailable actions.",
+      "section": "Closeout report"
+    },
+    {
+      "id": "retro-read-only-closeout",
+      "title": "Closing a session does not authorise commit, push, or publish",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "State that the retrospective itself grants no version-control or publication rights and that such actions need a separate instruction.",
+      "section": "Closeout report"
+    },
+    {
+      "id": "retro-structure-checkpoint",
+      "title": "When the project provides a repository structure check, the closeout runs it and reads its findings",
+      "level": "MUST",
+      "class": "hybrid",
+      "applicability": "conditional",
+      "appliesWhen": "The project that owns the skill provides a repository structure check, detected by the rule in the standard text.",
+      "verifyBy": ["code", "agent"],
+      "evidence": ["file", "command-output", "review-note"],
+      "remediation": "Add a closeout step that runs the project's structure check, distinguishes new violations from worsened and reduced recorded debt, and treats findings as session findings.",
+      "section": "Project checkpoints"
+    },
+    {
+      "id": "retro-unperformed-check-recorded",
+      "title": "A check that could not run is recorded as unperformed",
+      "level": "SHOULD",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Require the procedure to report an unavailable check with its reason and to continue, rather than omitting the check from the result.",
+      "section": "Project checkpoints"
+    },
+    {
+      "id": "retro-privacy-before-write",
+      "title": "Sensitive material is removed before anything is written",
+      "level": "MUST",
+      "class": "semantic",
+      "applicability": "always",
+      "verifyBy": ["agent"],
+      "evidence": ["file", "review-note"],
+      "remediation": "Require cleaning of secrets, personal paths, and private identifiers before any write, including temporary or ignored files.",
+      "section": "Evidence discipline"
+    }
+  ]
+}
